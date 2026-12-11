@@ -63,3 +63,21 @@ jobs:
           docker rm -f wisecow-test || true
           docker logout || true
 
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+    timeout-minutes: 5
+
+    steps:
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/wisecow \
+            wisecow=deepika02003/wisecow:${{ github.sha }}
+
+      - name: Verify deployment
+        run: |
+          kubectl rollout status deployment/wisecow --timeout=180s
+          kubectl get pods -l app=wisecow
+          kubectl get services
+
