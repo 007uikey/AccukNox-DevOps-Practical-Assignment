@@ -1,1 +1,48 @@
+#!/bin/bash
 
+# Application Health Check Script
+
+# Application URL
+APP_URL="http://localhost:8080"
+
+# Log file
+LOG_FILE="/var/log/app_health.log"
+
+# Get current date and time
+DATE=$(date "+%Y-%m-%d %H:%M:%S")
+
+# Check application HTTP status code
+HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+--connect-timeout 5 --max-time 10 "$APP_URL")
+
+# Check application status
+if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
+
+    STATUS="UP"
+    MESSAGE="Application is running successfully"
+
+else
+
+    STATUS="DOWN"
+    MESSAGE="Application is unavailable or not responding"
+
+fi
+
+# Display report
+
+echo "Date: $DATE"
+echo "Application URL: $APP_URL"
+echo "HTTP Status Code: $HTTP_STATUS"
+echo "Application Status: $STATUS"
+echo "Message: $MESSAGE"
+
+
+# Save report in log file
+echo "$DATE | $APP_URL | HTTP: $HTTP_STATUS | STATUS: $STATUS | $MESSAGE" >> "$LOG_FILE"
+
+# Exit status
+if [ "$STATUS" = "UP" ]; then
+    exit 0
+else
+    exit 1
+fi
