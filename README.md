@@ -134,10 +134,14 @@ The following screenshots demonstrate the implementation and successful deployme
   <img width="863" height="68" alt="Screenshot 2026-12-11 203004" src="https://github.com/user-attachments/assets/5bbb5bfb-dad2-455d-acc8-9449776bbb6c" />
 
 - Kubernetes Deployment and Service.
+ 
   <img width="525" height="92" alt="Screenshot 2026-12-11 203107" src="https://github.com/user-attachments/assets/afb4f89b-99ae-4c94-bae1-6344c0f842e4" />
 
+
 - Ingress and TLS certificate status.
+  
   <img width="655" height="100" alt="Screenshot 2026-12-11 203927" src="https://github.com/user-attachments/assets/de316237-950e-40ea-bf51-b4f03f428744" />
+
 
 - GitHub Actions CI/CD pipeline success.
   <img width="1920" height="1080" alt="Screenshot 2026-12-11 203719" src="https://github.com/user-attachments/assets/b54ba24a-c858-4349-80c1-7bce12a2c012" />
