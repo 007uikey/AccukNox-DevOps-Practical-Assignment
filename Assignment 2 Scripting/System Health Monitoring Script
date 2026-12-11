@@ -1,0 +1,90 @@
+#!/bin/bash
+
+# Linux System Health Monitoring Script
+
+# Threshold configuration
+CPU_THRESHOLD=80
+MEM_THRESHOLD=80
+DISK_THRESHOLD=80
+PROCESS_THRESHOLD=80
+
+# Log file
+LOG_FILE="/var/log/system_health.log"
+
+DATE=$(date "+%Y-%m-%d %H:%M:%S")
+
+# Function to display and log alerts
+alert() {
+    echo "[ALERT] $1"
+    echo "[$DATE] [ALERT] $1" >> "$LOG_FILE"
+}
+
+# Function to display normal status
+normal() {
+    echo "[OK] $1"
+    echo "[$DATE] [OK] $1" >> "$LOG_FILE"
+}
+
+
+echo "       LINUX SYSTEM HEALTH REPORT"
+echo "Date: $DATE"
+
+# 1. CPU USAGE
+
+CPU_USAGE=$(top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8}' | cut -d. -f1)
+
+echo ""
+echo "CPU Usage: $CPU_USAGE%"
+
+if [ "$CPU_USAGE" -ge "$CPU_THRESHOLD" ]; then
+    alert "High CPU Usage: $CPU_USAGE%"
+else
+    normal "CPU Usage: $CPU_USAGE%"
+fi
+
+# 2. MEMORY USAGE
+
+MEM_USAGE=$(free | awk '/Mem:/ {printf "%.0f", ($3/$2)*100}')
+
+echo "Memory Usage: $MEM_USAGE%"
+
+if [ "$MEM_USAGE" -ge "$MEM_THRESHOLD" ]; then
+    alert "High Memory Usage: $MEM_USAGE%"
+else
+    normal "Memory Usage: $MEM_USAGE%"
+fi
+
+# 3. DISK SPACE USAGE
+
+echo ""
+echo "Disk Usage:"
+
+df -hP | awk 'NR>1 && $1 !~ /tmpfs|devtmpfs/ {print $5, $6}' | while read USAGE MOUNT;
+do
+    DISK_USAGE=${USAGE%\%}
+
+    if [ "$DISK_USAGE" -ge "$DISK_THRESHOLD" ]; then
+        alert "High Disk Usage on $MOUNT: $DISK_USAGE%"
+    else
+        normal "Disk Usage on $MOUNT: $DISK_USAGE%"
+    fi
+done
+
+# 4. RUNNING PROCESSES
+
+PROCESS_COUNT=$(ps -e --no-headers | wc -l)
+
+echo ""
+echo "Running Processes: $PROCESS_COUNT"
+
+if [ "$PROCESS_COUNT" -ge "$PROCESS_THRESHOLD" ]; then
+    alert "High Number of Running Processes: $PROCESS_COUNT"
+else
+    normal "Running Processes: $PROCESS_COUNT"
+fi
+
+# END OF REPORT
+
+echo ""
+echo "Monitoring completed!"
+echo "Log file: $LOG_FILE"
