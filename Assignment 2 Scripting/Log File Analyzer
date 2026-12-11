@@ -1,0 +1,90 @@
+#!/bin/bash
+# WEB SERVER LOG ANALYZER
+
+LOG_FILE="/var/log/nginx/access.log"
+REPORT_FILE="nginx_report.txt"
+
+# Check whether log file exists
+if [ ! -f "$LOG_FILE" ]; then
+    echo "ERROR: Log file not found: $LOG_FILE"
+    exit 1
+fi
+
+# Temporary files
+TEMP_FILE=$(mktemp)
+
+# Generate report
+{
+
+echo "       NGINX LOG ANALYSIS REPORT"
+
+echo "Date: $(date)"
+echo "Log File: $LOG_FILE"
+
+# 1. TOTAL REQUESTS
+
+TOTAL_REQUESTS=$(wc -l < "$LOG_FILE")
+
+echo ""
+echo "Total Requests: $TOTAL_REQUESTS"
+
+# 2. HTTP 404 ERRORS
+
+ERROR_404=$(awk '$9 == 404 {count++} END {print count+0}' "$LOG_FILE")
+
+echo "Total 404 Errors: $ERROR_404"
+
+# 3. HTTP 500 ERRORS
+ERROR_500=$(awk '$9 == 500 {count++} END {print count+0}' "$LOG_FILE")
+
+echo "Total 500 Errors: $ERROR_500"
+
+# 4. MOST REQUESTED PAGE
+
+echo ""
+echo "Most Requested Page:"
+
+awk '$7 != "-" {print $7}' "$LOG_FILE" |
+sort | uniq -c | sort -nr | head -1
+
+# 5. IP WITH MOST REQUESTS
+
+echo ""
+echo "IP Address With Most Requests:"
+
+awk '{print $1}' "$LOG_FILE" |
+sort | uniq -c | sort -nr | head -1
+
+# 6. TOP 5 REQUESTED PAGES
+
+echo ""
+echo "Top 5 Requested Pages:"
+
+awk '$7 != "-" {print $7}' "$LOG_FILE" |
+sort | uniq -c | sort -nr | head -5
+
+# 7. TOP 5 IP ADDRESSES
+
+echo ""
+echo "Top 5 IP Addresses:"
+
+awk '{print $1}' "$LOG_FILE" |
+sort | uniq -c | sort -nr | head -5
+
+# 8. HTTP STATUS CODE DISTRIBUTION
+
+echo ""
+echo "HTTP Status Code Distribution:"
+
+awk '{print $9}' "$LOG_FILE" |
+sort | uniq -c | sort -nr
+
+echo ""
+echo "          ANALYSIS COMPLETED"
+
+} | tee "$REPORT_FILE"
+
+rm -f "$TEMP_FILE"
+
+echo ""
+echo "Report saved to: $REPORT_FILE"
