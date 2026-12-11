@@ -108,28 +108,7 @@ The application is accessible through its configured HTTPS domain.
 
 Application URL: `https://wisecow-deepika.duckdns.org`
 
-### 8. Repository Structure
-
-
-AccukNox-DevOps-Practical-Assignment/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yaml
-│
-├── k8s/
-│   ├── deployment.yaml
-│   ├── service.yaml
-│   ├── ingress.yaml
-│   ├── cluster-issuer.yaml
-│   └── cluster-issuer-prod.yaml
-│
-├── Dockerfile
-├── .dockerignore
-├── wisecow.sh
-└── README.md
-
-### 9. GitHub Actions Secrets
+### 8. GitHub Actions Secrets
 
 The following repository secrets are configured for Docker Hub authentication:
 
@@ -138,20 +117,37 @@ The following repository secrets are configured for Docker Hub authentication:
 
 Sensitive credentials are stored in GitHub Actions Secrets and are not included in the source code.
 
-### 10. Screenshots
+### 9. Screenshots
 
 The following screenshots demonstrate the implementation and successful deployment:
 
 - GitHub repository and project structure.
-- Successful Docker image build.
-- Docker Hub image repository.
-- Kubernetes pods running successfully.
-- Kubernetes Deployment and Service.
-- Ingress and TLS certificate status.
-- GitHub Actions CI/CD pipeline success.
-- Application accessible over HTTPS.
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203408" src="https://github.com/user-attachments/assets/3ad45296-ad0e-4cf7-8ca7-378d00f6c9a1" />
 
-### 11. Conclusion
+- Successful Docker image build.
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203552" src="https://github.com/user-attachments/assets/3c983803-5f47-40d9-94d4-4b170b2d5177" />
+
+- Docker Hub image repository.
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203552" src="https://github.com/user-attachments/assets/0d6b2051-cf44-4930-a77d-387901afb06b" />
+
+- Kubernetes pods running successfully.
+  <img width="863" height="68" alt="Screenshot 2026-12-11 203004" src="https://github.com/user-attachments/assets/5bbb5bfb-dad2-455d-acc8-9449776bbb6c" />
+
+- Kubernetes Deployment and Service.
+  <img width="525" height="92" alt="Screenshot 2026-12-11 203107" src="https://github.com/user-attachments/assets/afb4f89b-99ae-4c94-bae1-6344c0f842e4" />
+
+- Ingress and TLS certificate status.
+  <img width="655" height="100" alt="Screenshot 2026-12-11 203927" src="https://github.com/user-attachments/assets/de316237-950e-40ea-bf51-b4f03f428744" />
+
+- GitHub Actions CI/CD pipeline success.
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203719" src="https://github.com/user-attachments/assets/b54ba24a-c858-4349-80c1-7bce12a2c012" />
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203729" src="https://github.com/user-attachments/assets/196756c9-c36e-4621-8702-cad8cc9106f4" />
+
+- Application accessible over HTTPS web server.
+  <img width="1920" height="1080" alt="Screenshot 2026-12-11 203346" src="https://github.com/user-attachments/assets/b20053af-a5f6-4a9e-8724-29b3b82a9ab0" />
+
+
+### 10. Conclusion
 
 This project demonstrates an end-to-end DevOps workflow involving Docker containerization, Kubernetes orchestration, automated CI/CD using GitHub Actions, and HTTPS security.
 
